@@ -1,7 +1,12 @@
+
 import React from 'react';
 import styles from './styles.module.css';
 
-type DocumentStatusType = 'Draft' | 'Under Review' | 'Approved' | 'Archived';
+export type DocumentStatusType =
+  | 'Draft'
+  | 'Under Review'
+  | 'Approved'
+  | 'Archived';
 
 interface DocumentStatusProps {
   status?: DocumentStatusType;
@@ -14,11 +19,15 @@ const statusStyles: Record<DocumentStatusType, string> = {
   Archived: 'archived',
 };
 
-export default function DocumentStatus({ status }: DocumentStatusProps) {
+export default function DocumentStatus({
+  status,
+}: DocumentStatusProps) {
   if (!status) return null;
 
   return (
-    <span className={`${styles.badge} ${styles[statusStyles[status]] || ''}`}>
+    <span
+      className={`${styles.badge} ${styles[statusStyles[status]]}`}
+    >
       {status}
     </span>
   );
