@@ -1,0 +1,228 @@
+---
+sidebar_position: 1
+title: Technical Architecture
+created: 2026-12-07
+authors:
+  - Andrea
+status: Under Review
+version: 0.1.0
+---
+
+This document defines the simplified technical architecture and initial development direction for Gnoesis. Detailed implementation specifications, API definitions, Lexicon documentation and deployment plans should be maintained separately.
+
+## 1. Overview
+
+Gnoesis is an open, decentralised knowledge ecosystem built on the AT Protocol. It provides shared infrastructure and standards that allow independent applications to publish, discover, connect and use structured knowledge.
+
+The ecosystem will initially consist of four applications:
+
+- **Learn** - discover, explore and understand knowledge
+- **Practice** - reinforce knowledge through quizzes, exercises and activities
+- **Community** - discuss, collaborate and share ideas
+- **Portfolio** - record learning progress, skills, projects and achievements
+
+The first application to be developed is **Learn**. The initial technical implementation should prioritise its requirements while establishing a foundation that supports the other applications.
+
+## 2. Core Architecture
+
+Gnoesis is organised into three main layers:
+- AT Protocol
+- Gnoesis Infrastructure
+- Applications
+
+### 2.1 AT Protocol
+
+AT Protocol provides the decentralised foundation for identity, repositories and data exchange.
+
+Gnoesis uses its own Lexicons to define structured knowledge records and relationships. These extend AT Protocol rather than replace it.
+
+The authoritative Lexicon definitions are maintained in:
+
+https://github.com/gnoesis-org/atproto-lexicons
+
+**However this **needs** to be reviewed and confirmed by team to ensure we agree on how the underlying knowledge graph should be structured.**
+
+The `lexicons/` directory is the source of truth. The repository's validation logic must also be respected where rules cannot be expressed directly in Lexicon schemas.
+
+### 2.2 Gnoesis Infrastructure
+
+Gnoesis operates shared services that make the ecosystem practical to use.
+
+These initially include:
+
+- **Account and identity services:** provide a straightforward registration and login experience, with managed accounts as the default and support for external AT Protocol accounts.
+- **Indexer:** discovers and indexes relevant AT Protocol records, making knowledge searchable and connected.
+- **API:** provides documented interfaces for applications to access indexed knowledge and shared services.
+- **Private data service:** stores personal learning information that should not be published to public AT Protocol repositories.
+- **Moderation and labelling:** provides initial content moderation, reporting and trust signals.
+
+The initial implementation will use one official Gnoesis indexer. The architecture should allow independent compatible indexers to be developed in the future.
+
+### 2.3 Applications
+
+Applications provide the user-facing experiences built on top of the shared protocol and infrastructure.
+
+They should use common identity, shared data standards and interoperable services rather than creating isolated ecosystems.
+
+## 3. Initial Application: Learn
+
+Learn is the first application and the primary focus of the initial development phase.
+
+Its purpose is to help users discover, explore and understand knowledge.
+
+Initial capabilities should include:
+
+- Discovering and searching knowledge
+- Exploring concepts and their relationships
+- Reading and publishing educational content
+- Following structured learning paths
+- Discovering prerequisites and related concepts
+- Accessing referenced resources
+- Viewing content authorship, sources and revision information
+
+Learn should use the Gnoesis Lexicons to publish and consume structured records. Content should be represented in a way that allows other applications and independent services to understand and reuse it.
+
+The application should not become the sole owner of knowledge data.
+
+Published records should remain interoperable through AT Protocol.
+
+## 4. Other Applications
+
+The initial architecture should allow the following applications to be developed without requiring a separate underlying ecosystem.
+
+### 4.1 Practice
+- Provides quizzes, flashcards, exercises and other activities that help users reinforce and apply knowledge.
+
+### 4.2 Portfolio
+- Allows users to record learning progress, skills, projects, practical challenges, and achievements, with control over what they share publicly.
+
+### 4.3 Community
+- Provides discussion, collaboration and interest-based communities around knowledge and learning.
+
+These applications are four applications participating in the same ecosystem. They are not part of the initial development focus, but shared infrastructure should avoid decisions that would prevent their future integration.
+
+## 5. Knowledge and Data
+
+Gnoesis uses structured records and relationships to create an interconnected knowledge ecosystem.
+
+Knowledge records are defined through Gnoesis Lexicons. Applications should follow these schemas rather than inventing incompatible representations of shared data.
+
+The knowledge graph is built by connecting records through their defined relationships. This enables applications to discover related material, prerequisites, references and learning pathways.
+
+AT Protocol repositories are the source of truth for published records. The indexer maintains a searchable representation of those records; it is not the authoritative owner of the original content.
+
+### 5.1 Public and private data
+
+Data must be separated according to its intended visibility.
+
+- **Public data** may include concepts, educational content, learning paths and public discussions.
+- **Private data** may include personal notes, quiz answers, assessment results, bookmarks and individual learning progress. Private learning data will initially be stored in Gnoesis-operated infrastructure, separately from public AT Protocol repositories.
+
+Users should control what personal information is shared with other applications or made public.
+
+## 6. Identity and Authentication
+
+Gnoesis should provide a conventional account experience without requiring users to understand AT Protocol technical details.
+
+Managed Gnoesis accounts will be the default, while external AT Protocol identities should also be supported.
+
+The applications will share the same underlying identity, but each application must obtain its own authorisation and maintain its own session. Access tokens must not be shared between applications.
+
+Authentication should use AT Protocol's supported OAuth mechanisms and established libraries.
+
+## 7. Indexing and APIs
+
+The initial Gnoesis indexer will:
+
+1. Discover relevant AT Protocol records
+2. Receive and process repository updates
+3. Validate records against Gnoesis Lexicons and additional validation rules
+4. Store records in a queryable database
+5. Resolve relationships between records
+6. Provide indexed data for search and discovery
+7. Process updates and deletions
+
+The indexer should support incremental updates and avoid relying on outdated or incomplete records.
+
+Gnoesis will provide documented, versioned APIs for applications to access indexed knowledge and shared services.
+
+The initial implementation may use Supabase (PostgreSQL) for indexed data, with the database structure designed to support knowledge relationships and efficient search.
+
+## 8. Security, Moderation and Trust
+
+Security and privacy should be considered throughout development.
+
+Initial requirements include:
+
+- Secure authentication and authorisation
+- Encryption in transit and at rest for private data
+- Access controls for personal information
+- Protection against malicious files and unsafe content
+- Reporting and moderation processes
+- Support for content corrections and disputed information
+- Clear attribution and source information
+
+Moderation should distinguish between the following:
+- Harmful content
+- Spam
+- Copyright issues
+- Disagreements about knowledge
+
+Content quality should not be determined solely by popularity or engagement.
+
+Gnoesis will initially operate its own moderation and labelling service, with the architecture allowing independent services to participate in the future.
+
+## 9. Licensing
+
+Gnoesis software and code will be licensed under **GNU General Public License v3.0 (GPL-3.0)**.
+
+This applies to the Gnoesis codebase and associated software, subject to the terms of the licence.
+
+Software licensing must remain distinct from content licensing and user data rights:
+
+- **Code:** GPL-3.0.
+- **Educational content:** governed by its own declared content licence. CC BY-SA 4.0 may be used as the recommended default for eligible original contributions.
+- **Third-party material:** remains subject to its original rights and licence.
+- **Personal data:** remains subject to user privacy and data protection rights.
+
+## 10. Development Priorities
+
+Development should proceed in stages.
+
+### Phase 1 - Foundations
+- Establish the core project structure and development environment
+- Integrate the current Gnoesis Lexicons
+- Implement shared identity and authentication
+- Establish the initial database and API foundations
+
+### Phase 2 - Indexer & API
+- Build the initial AT Protocol indexer
+- Implement Lexicon and semantic validation
+- Store and connect indexed records
+- Provide search and discovery APIs
+
+### Phase 3 - Learn
+- Build the Learn application
+- Implement knowledge discovery and search
+- Support concepts, educational content and learning paths
+- Support publishing and viewing structured records
+
+### Phase 4 - Ecosystem foundations
+- Implement private learning data services
+- Establish moderation and reporting
+- Improve interoperability and documentation
+- Prepare shared infrastructure for future applications
+
+Practice, Community and Portfolio can then be developed using the established foundations.
+
+## 11. Architectural Principles
+
+Gnoesis development should follow these principles:
+
+1. **Open:** software and standards should be openly developed
+2. **Decentralised:** knowledge should not depend on a single application or database
+3. **Interoperable:** applications should use shared standards and structured data
+4. **User-controlled:** users should control their identity and personal information
+5. **Modular:** services and applications should be replaceable and independently developable where practical
+6. **Extensible:** the architecture should support new applications and ecosystem participants
+7. **Privacy-conscious:** public knowledge and private personal data must remain separate
